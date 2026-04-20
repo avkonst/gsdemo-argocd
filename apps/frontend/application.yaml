@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gsdemo-frontend
+  namespace: argocd
+spec:
+  project: gsdemo
+  source:
+    repoURL: https://github.com/example/gsdemo-argocd.git
+    targetRevision: main
+    path: apps/frontend
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: gsdemo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
